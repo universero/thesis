@@ -1,0 +1,17 @@
+# Local development environments
+.idea/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+node_modules/
+
+# Local credentials
+.env
+.env.*
+!.env.example
+
+# Temporary files
+~$*
+.DS_Store
+Thumbs.db

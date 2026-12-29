@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="840" viewBox="0 0 1600 840" role="img" aria-labelledby="title desc" xml:lang="zh-CN">
+  <title id="title">农场场景下作物及果实语义识别系统总体架构</title>
+  <desc id="desc">输入农场现场拍摄的完整图像与任务要求，共享小模型在原图中定位并分割目标，按单株或单果汇总实例证据，冻结的视觉语言模型按任务判断种类或其他语义。用户可选择反馈。系统按任务和视觉特征检索已确认示例，辅助识别新增作物和适配新增语义任务。另行核验的监督标注用于离线适配共享小模型。</desc>
+  <defs>
+    <style>
+      text {font-family:"Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC","PingFang SC",sans-serif;fill:#172f45;font-size:22px}
+      .section {font-size:28px;font-weight:700}
+      .head {font-size:25px;font-weight:700}
+      .strong {font-size:23px;font-weight:700}
+      .note {font-size:20px;fill:#445f72}
+      .code {font-family:Arial,sans-serif;font-weight:700;font-size:21px}
+    </style>
+    <marker id="main" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 12 6 0 12Z" fill="#173a57"/></marker>
+    <marker id="feedback" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 12 6 0 12Z" fill="#486278"/></marker>
+    <marker id="example" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 12 6 0 12Z" fill="#086e67"/></marker>
+    <marker id="model" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 12 6 0 12Z" fill="#925119"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1600" height="840" rx="0" fill="white" stroke="none" stroke-width="1.8"/>
+  <!-- Online inference, left to right -->
+  <rect x="32" y="27" width="6" height="29" rx="2" fill="#173a57" stroke="none" stroke-width="1.8"/>
+  <text x="52" y="51" text-anchor="start" class="section" style="fill:#173a57">单次识别</text>
+  <path d="M185 41h1383" stroke="#d6e1e7" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="32" y="82" width="254" height="366" rx="16" fill="#ffffff" stroke="#bfd0dc" stroke-width="1.8"/>
+  <rect x="50" y="101" width="44" height="34" rx="8" fill="#173a57" stroke="none" stroke-width="1.8"/>
+  <text x="72" y="125" text-anchor="middle" class="code" style="fill:#fff">01</text>
+  <text x="107" y="127" text-anchor="start" class="head" style="fill:#173a57">图像与任务</text>
+  <path d="M50 153h218" stroke="#d6e1e7" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="326" y="82" width="558" height="366" rx="16" fill="#ffffff" stroke="#bfd0dc" stroke-width="1.8"/>
+  <rect x="344" y="101" width="44" height="34" rx="8" fill="#086e67" stroke="none" stroke-width="1.8"/>
+  <text x="366" y="125" text-anchor="middle" class="code" style="fill:#fff">02</text>
+  <text x="401" y="127" text-anchor="start" class="head" style="fill:#086e67">共享小模型与实例分析</text>
+  <path d="M344 153h522" stroke="#d6e1e7" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="924" y="82" width="290" height="366" rx="16" fill="#ffffff" stroke="#bfd0dc" stroke-width="1.8"/>
+  <rect x="942" y="101" width="44" height="34" rx="8" fill="#514784" stroke="none" stroke-width="1.8"/>
+  <text x="964" y="125" text-anchor="middle" class="code" style="fill:#fff">03</text>
+  <text x="999" y="127" text-anchor="start" class="head" style="fill:#514784">视觉语言模型</text>
+  <path d="M942 153h254" stroke="#d6e1e7" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <rect x="1254" y="82" width="314" height="366" rx="16" fill="#ffffff" stroke="#bfd0dc" stroke-width="1.8"/>
+  <rect x="1272" y="101" width="44" height="34" rx="8" fill="#173a57" stroke="none" stroke-width="1.8"/>
+  <text x="1294" y="125" text-anchor="middle" class="code" style="fill:#fff">04</text>
+  <text x="1329" y="127" text-anchor="start" class="head" style="fill:#173a57">核验与输出</text>
+  <path d="M1272 153h278" stroke="#d6e1e7" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M288 265h34" stroke="#173a57" stroke-width="3.4" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#main)"/>
+  <path d="M886 265h34" stroke="#173a57" stroke-width="3.4" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#main)"/>
+  <path d="M1216 265h34" stroke="#173a57" stroke-width="3.4" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#main)"/>
+  <text x="159" y="201" text-anchor="middle" class="strong">农场实拍原图</text>
+  <text x="159" y="235" text-anchor="middle" class="note">保留完整场景</text>
+  <path d="M60 261h198" stroke="#d6e1e7" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="159" y="304" text-anchor="middle" class="strong">识别任务</text>
+  <text x="159" y="340" text-anchor="middle" class="note">判断目标与规则</text>
+  <rect x="48" y="371" width="222" height="55" rx="8" fill="#edf3f7" stroke="none" stroke-width="1.8"/>
+  <text x="159" y="406" text-anchor="middle" class="note" style="fill:#173a57">开放或候选受限</text>
+  <rect x="342" y="170" width="170" height="84" rx="9" fill="#eef7f6" stroke="none" stroke-width="1.8"/>
+  <g transform="translate(388.5 185)">
+  <path d="M0 7V0H7 M15 0H22V7 M22 15V22H15 M7 22H0V15 M7 11H15 M11 7V15" stroke="#086e67" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <text x="443" y="204" text-anchor="middle" style="fill:#086e67">定位</text>
+  <text x="427" y="237" text-anchor="middle" class="note">目标框</text>
+  <rect x="520" y="170" width="170" height="84" rx="9" fill="#eef7f6" stroke="none" stroke-width="1.8"/>
+  <g transform="translate(566.5 185)">
+  <path d="M4 4Q11 -1 16 3Q24 6 21 15Q16 24 8 21Q-2 18 4 4Z M5 16L16 5 M10 20L20 10" stroke="#086e67" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <text x="621" y="204" text-anchor="middle" style="fill:#086e67">分割</text>
+  <text x="605" y="237" text-anchor="middle" class="note">掩码与切图</text>
+  <rect x="698" y="170" width="170" height="84" rx="9" fill="#eef7f6" stroke="none" stroke-width="1.8"/>
+  <g transform="translate(722.5 185)">
+  <path d="M0 2H22L14 12V19L8 22V12Z" stroke="#086e67" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <text x="799" y="204" text-anchor="middle" style="fill:#086e67">候选筛选</text>
+  <text x="783" y="237" text-anchor="middle" class="note">去重与除杂</text>
+  <rect x="342" y="263" width="170" height="84" rx="9" fill="#eef7f6" stroke="none" stroke-width="1.8"/>
+  <g transform="translate(377.5 278)">
+  <path d="M1 1H9V9H1Z M14 1H22V9H14Z M1 14H9V22H1Z M14 18H22 M18 14V22" stroke="#086e67" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <text x="443" y="297" text-anchor="middle" style="fill:#086e67">粗分类</text>
+  <text x="427" y="330" text-anchor="middle" class="note">外观类型</text>
+  <rect x="520" y="263" width="170" height="84" rx="9" fill="#eef7f6" stroke="none" stroke-width="1.8"/>
+  <g transform="translate(544.5 278)">
+  <path d="M1 7V16 M6 2V21 M11 9V14 M16 4V19 M21 7V16" stroke="#086e67" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <text x="621" y="297" text-anchor="middle" style="fill:#086e67">视觉嵌入</text>
+  <text x="605" y="330" text-anchor="middle" class="note">实例向量</text>
+  <rect x="698" y="263" width="170" height="84" rx="9" fill="#eef7f6" stroke="none" stroke-width="1.8"/>
+  <g transform="translate(711.5 278)">
+  <path d="M1 2H21V21H1Z M1 8H6 M1 14H6 M8 2V7 M14 2V7" stroke="#086e67" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <text x="799" y="297" text-anchor="middle" style="fill:#086e67">几何与质量</text>
+  <text x="783" y="330" text-anchor="middle" class="note">比例与可见性</text>
+  <rect x="342" y="364" width="526" height="64" rx="9" fill="#d8efeb" stroke="none" stroke-width="1.8"/>
+  <text x="605" y="405" text-anchor="middle" class="strong" style="fill:#086e67">按单株或单果汇总实例证据</text>
+  <rect x="945" y="174" width="248" height="57" rx="8" fill="#efedf9" stroke="none" stroke-width="1.8"/>
+  <text x="1069" y="211" text-anchor="middle" class="strong" style="fill:#514784">VLM 参数冻结</text>
+  <text x="1069" y="275" text-anchor="middle">实例切图与邻域</text>
+  <text x="1069" y="312" text-anchor="middle">任务与可选示例</text>
+  <path d="M952 342h234" stroke="#d6e1e7" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="1069" y="397" text-anchor="middle" class="strong" style="fill:#514784">按任务判断实例语义</text>
+  <text x="1411" y="197" text-anchor="middle" class="strong">实例区域与字段判断</text>
+  <text x="1411" y="236" text-anchor="middle" class="note">区域 · 语义 · 证据 · 版本</text>
+  <rect x="1272" y="260" width="278" height="82" rx="9" fill="#edf3f7" stroke="none" stroke-width="1.8"/>
+  <text x="1411" y="294" text-anchor="middle" style="fill:#173a57">无法确定</text>
+  <text x="1411" y="325" text-anchor="middle" style="fill:#173a57">以上都不是</text>
+  <text x="1411" y="381" text-anchor="middle" class="strong">未检测到对象</text>
+  <text x="1411" y="415" text-anchor="middle" class="note">返回空实例列表</text>
+  <!-- Optional feedback originates at the delivered result -->
+  <rect x="32" y="491" width="6" height="29" rx="2" fill="#173a57" stroke="none" stroke-width="1.8"/>
+  <text x="52" y="515" text-anchor="start" class="section" style="fill:#173a57">可选反馈</text>
+  <path d="M1411 450V555" stroke="#486278" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#feedback)" stroke-dasharray="8 8"/>
+  <text x="1433" y="513" text-anchor="start" class="note" style="fill:#486278">主动提交</text>
+  <rect x="1254" y="560" width="314" height="244" rx="14" fill="#f4f7fa" stroke="#bfd0dc" stroke-width="1.8"/>
+  <text x="1411" y="608" text-anchor="middle" class="head" style="fill:#173a57">用户反馈</text>
+  <path d="M1280 631h262" stroke="#d6e1e7" stroke-width="1.6" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="1411" y="675" text-anchor="middle">确认或纠正语义</text>
+  <text x="1411" y="713" text-anchor="middle">标注区域或粗类型</text>
+  <text x="1411" y="766" text-anchor="middle" class="note">按标注内容分流</text>
+  <!-- A 示例检索 -->
+  <rect x="32" y="579" width="37" height="35" rx="7" fill="#086e67" stroke="none" stroke-width="1.8"/>
+  <text x="50.5" y="604" text-anchor="middle" class="code" style="fill:#fff">A</text>
+  <text x="83" y="606" text-anchor="start" class="head" style="fill:#086e67">示例检索</text>
+  <text x="83" y="643" text-anchor="start" class="note">改变推理上下文</text>
+  <rect x="326" y="560" width="254" height="110" rx="12" fill="#edf8f5" stroke="#a7d6cd" stroke-width="1.8"/>
+  <text x="453" y="605" text-anchor="middle" class="strong" style="fill:#086e67">任务相关检索</text>
+  <text x="453" y="642" text-anchor="middle" class="note">视觉特征与任务匹配</text>
+  <rect x="620" y="560" width="264" height="110" rx="12" fill="#edf8f5" stroke="#a7d6cd" stroke-width="1.8"/>
+  <text x="752" y="605" text-anchor="middle" class="strong" style="fill:#086e67">多模态经验库</text>
+  <text x="752" y="642" text-anchor="middle" class="note">实例图、任务与答案</text>
+  <rect x="924" y="560" width="290" height="110" rx="12" fill="#edf8f5" stroke="#a7d6cd" stroke-width="1.8"/>
+  <text x="1069" y="605" text-anchor="middle" class="strong" style="fill:#086e67">语义记录核验</text>
+  <text x="1069" y="642" text-anchor="middle" class="note">检查证据与适用范围</text>
+  <path d="M1252 615h-34" stroke="#086e67" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#example)"/>
+  <path d="M922 615h-34" stroke="#086e67" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#example)"/>
+  <path d="M618 615h-34" stroke="#086e67" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#example)"/>
+  <!-- B 小模型适配 -->
+  <rect x="32" y="713" width="37" height="35" rx="7" fill="#925119" stroke="none" stroke-width="1.8"/>
+  <text x="50.5" y="738" text-anchor="middle" class="code" style="fill:#fff">B</text>
+  <text x="83" y="740" text-anchor="start" class="head" style="fill:#925119">小模型适配</text>
+  <text x="83" y="777" text-anchor="start" class="note">离线更新参数</text>
+  <rect x="326" y="694" width="254" height="110" rx="12" fill="#fdf6ed" stroke="#e7cba8" stroke-width="1.8"/>
+  <text x="453" y="739" text-anchor="middle" class="strong" style="fill:#925119">独立验证与发布</text>
+  <text x="453" y="776" text-anchor="middle" class="note">旧类与跨场次验证</text>
+  <rect x="620" y="694" width="264" height="110" rx="12" fill="#fdf6ed" stroke="#e7cba8" stroke-width="1.8"/>
+  <text x="752" y="739" text-anchor="middle" class="strong" style="fill:#925119">共享小模型适配</text>
+  <text x="752" y="776" text-anchor="middle" class="note">分批训练与版本管理</text>
+  <rect x="924" y="694" width="290" height="110" rx="12" fill="#fdf6ed" stroke="#e7cba8" stroke-width="1.8"/>
+  <text x="1069" y="739" text-anchor="middle" class="strong" style="fill:#925119">监督样本筛选</text>
+  <text x="1069" y="776" text-anchor="middle" class="note">框、掩码、粗类型与质量</text>
+  <path d="M1252 749h-34" stroke="#925119" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#model)"/>
+  <path d="M922 749h-34" stroke="#925119" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#model)"/>
+  <path d="M618 749h-34" stroke="#925119" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#model)"/>
+  <path d="M453 558V504H1069V452" stroke="#086e67" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#example)"/>
+  <rect x="669" y="483" width="178" height="41" rx="3" fill="white" stroke="none" stroke-width="1.8"/>
+  <text x="758" y="511" text-anchor="middle" style="fill:#086e67">已确认的示例</text>
+  <path d="M324 749H289V472H384V452" stroke="#925119" stroke-width="3" fill="none" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#model)"/>
+</svg>
